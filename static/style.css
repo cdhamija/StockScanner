@@ -1,0 +1,174 @@
+:root {
+  --bg: #0b1220;
+  --panel: #121a2e;
+  --panel-2: #19243d;
+  --text: #e6ecf5;
+  --muted: #8592aa;
+  --border: #25304a;
+  --buy: #1fbd7a;
+  --hold: #d8a72b;
+  --sell: #e25757;
+  --accent: #4f8cff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+header {
+  padding: 28px 0 20px;
+  background: linear-gradient(180deg, #0f1a33 0%, #0b1220 100%);
+  border-bottom: 1px solid var(--border);
+}
+header h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.5px; }
+.tagline { margin: 0; color: var(--muted); max-width: 720px; }
+
+main { padding: 24px 0 60px; }
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.control-group { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+.control-group label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  color: var(--muted);
+  gap: 4px;
+}
+.control-group label.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 13px;
+}
+.control-group input[type="number"] {
+  width: 96px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.actions { display: flex; gap: 8px; align-items: flex-end; }
+
+button {
+  padding: 10px 16px;
+  font-size: 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.status { margin: 10px 0; color: var(--muted); min-height: 20px; font-size: 14px; }
+.status.error { color: var(--sell); }
+
+.meta {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.meta.hidden { display: none; }
+.meta strong { color: var(--text); }
+
+.results { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+.card .ticker-block {
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.card .ticker { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
+.card .score { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.card .body { min-width: 0; }
+.card .summary { margin: 0 0 6px; font-size: 15px; }
+.card .meta-row {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  font-size: 12px; color: var(--muted);
+}
+.card .meta-row span strong { color: var(--text); }
+.card .headline {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.card .headline a { color: var(--accent); text-decoration: none; }
+.card .headline a:hover { text-decoration: underline; }
+
+.verdict {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  min-width: 70px;
+  text-align: center;
+}
+.verdict.buy { background: rgba(31, 189, 122, 0.15); color: var(--buy); border: 1px solid rgba(31, 189, 122, 0.4); }
+.verdict.hold { background: rgba(216, 167, 43, 0.15); color: var(--hold); border: 1px solid rgba(216, 167, 43, 0.4); }
+.verdict.sell { background: rgba(226, 87, 87, 0.15); color: var(--sell); border: 1px solid rgba(226, 87, 87, 0.4); }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) {
+  .card { grid-template-columns: 72px 1fr; }
+  .card .verdict { grid-column: 1 / -1; justify-self: start; }
+}
